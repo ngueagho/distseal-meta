@@ -1,0 +1,79 @@
+run_dir: /workspace/runs/phaseD_long_graine2
+seed: 2
+evaluate_split: test
+evaluate_dir_name: null
+num_save_images: 64
+save_images_at_all_procs: false
+save_all_images: false
+num_batches: 10
+resolution: 256
+amp: bf16
+omega_nbits: 64
+freeze_decoder: false
+omega_gamma_max: 0.3
+omega_beta_max: 0.1
+dataset: imagenet
+imagenet:
+  name: imagenet
+  resolution: 256
+  image_mean:
+  - 0.5
+  - 0.5
+  - 0.5
+  image_std:
+  - 0.5
+  - 0.5
+  - 0.5
+  batch_size: 4
+  n_worker: 8
+  train_drop_last: true
+  seed: 0
+  data_dir: /workspace/corpus_if
+model: dc-ae-f64c128-in-1.0
+compute_fid: false
+fid:
+  save_path: null
+  ref_path: null
+compute_psnr: true
+psnr: {}
+compute_ssim: true
+compute_lpips: true
+train_dataset: imagenet
+resume: true
+resume_path: null
+resume_schedule: true
+resume_optimizer: true
+num_epochs: null
+max_steps: 40000
+clip_grad: 1.0
+num_store_images: 64
+save_checkpoint_steps: 4000
+save_intermediate_checkpoints: false
+evaluate_steps: 500
+watermarker_ckpt_path: /workspace/ckpt/base_64bits.pth
+watermarker_scaling_w: 0.1152
+watermarker_seed: 44
+omega_lr: 0.0002
+latent_watermarker: false
+latent_layer: input
+pixel_weight: 1.0
+perceptual_weight: 1.0
+reconstruction_weight_wm: 1.0
+reconstruction_weight_ori: 0.0
+extractor_weight: 0.5
+use_eval_mode_in_train: false
+optimizer:
+  name: adamw
+  lr: 2.0e-05
+  warmup_lr: 0.0
+  weight_decay: 0.0
+  no_wd_keys: []
+  betas:
+  - 0.9
+  - 0.999
+lr_scheduler:
+  name: constant_with_warmup
+  warmup_steps: 300
+log: true
+wandb_entity: null
+wandb_project: null
