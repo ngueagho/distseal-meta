@@ -1,0 +1,80 @@
+Configuration: run_dir: /workspace/runs/phaseN3_fidelite
+imagenet:
+  data_dir: /workspace/corpus-train512
+  batch_size: 2
+  n_worker: 16
+model: dc-ae-f64c128-in-1.0
+resume: true
+resume_path: /workspace/ckpt/phaseD512_degele_final.pt
+resume_schedule: false
+resume_optimizer: false
+omega_nbits: 64
+freeze_decoder: false
+omega_gamma_max: 0.3
+omega_beta_max: 0.1
+latent_watermarker: false
+watermarker_ckpt_path: /workspace/ckpt/base_64bits.pth
+watermarker_scaling_w: 0.1152
+extractor_weight: 0.5
+perceptual_weight: 1.0
+pixel_weight: 1.0
+reconstruction_weight_wm: 0.0
+reconstruction_weight_ori: 1.0
+resolution: 512
+train_dataset: imagenet
+max_steps: 4000
+num_batches: 10
+evaluate_steps: 250
+save_checkpoint_steps: 1000
+use_eval_mode_in_train: false
+clip_grad: 1
+compute_fid: false
+log: true
+amp: bf16
+lr_scheduler:
+  name: constant_with_warmup
+  warmup_steps: 200
+optimizer:
+  betas:
+  - 0.9
+  - 0.999
+  lr: 2.0e-05
+  name: adamw
+omega_lr: 0.0002
+
+/usr/local/lib/python3.12/dist-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+warning: dist not init
+len(train_dataset)=12025
+len(val_dataset)=0
+len(test_dataset)=200
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[CipherMark] decodeur conditionne sur Omega (64 bits) -- 6 etages [2048, 1024, 1024, 512, 512, 256], 2.91 M parametres, gamma_max=0.3 beta_max=0.1
+len(train_dataset)=12025
+len(val_dataset)=0
+len(test_dataset)=200
+run_dir: /workspace/runs/phaseN3_fideliteloading checkpoint /workspace/ckpt/phaseD512_degele_final.pt
+resume_optimizer=false : poids repris, etat de l'optimiseur ignore (les parametres entrainables ont change de phase)
+checkpoint /workspace/ckpt/phaseD512_degele_final.pt loaded
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Downloading: "https://download.pytorch.org/models/vgg16-397923af.pth" to /root/.cache/torch/hub/checkpoints/vgg16-397923af.pth
+  0%|          | 0.00/528M [00:00<?, ?B/s]  0%|          | 512k/528M [00:00<01:58, 4.66MB/s]  0%|          | 2.12M/528M [00:00<01:08, 8.00MB/s]  1%|          | 5.50M/528M [00:00<00:30, 17.7MB/s]  1%|▏         | 7.50M/528M [00:00<00:29, 18.8MB/s]  2%|▏         | 10.6M/528M [00:00<00:23, 23.0MB/s]  3%|▎         | 14.4M/528M [00:00<00:19, 28.1MB/s]  3%|▎         | 17.2M/528M [00:00<00:19, 28.2MB/s]  4%|▍         | 20.1M/528M [00:00<00:23, 22.8MB/s]  5%|▍         | 25.2M/528M [00:01<00:17, 30.6MB/s]  5%|▌         | 28.5M/528M [00:01<00:17, 30.2MB/s]  6%|▌         | 32.6M/528M [00:01<00:18, 27.5MB/s]  7%|▋         | 36.0M/528M [00:01<00:17, 29.4MB/s]  7%|▋         | 39.0M/528M [00:01<00:17, 29.6MB/s]  8%|▊         | 42.4M/528M [00:01<00:16, 31.0MB/s]  9%|▉         | 48.0M/528M [00:01<00:13, 38.6MB/s] 10%|▉         | 51.9M/528M [00:01<00:12, 38.7MB/s] 11%|█         | 57.1M/528M [00:02<00:11, 43.3MB/s] 12%|█▏        | 61.4M/528M [00:02<00:14, 34.3MB/s] 13%|█▎        | 66.2M/528M [00:02<00:12, 38.4MB/s] 13%|█▎        | 70.2M/528M [00:02<00:15, 31.4MB/s] 14%|█▍        | 73.8M/528M [00:02<00:14, 32.3MB/s] 15%|█▍        | 77.2M/528M [00:02<00:14, 33.2MB/s] 15%|█▌        | 80.8M/528M [00:02<00:13, 33.7MB/s] 17%|█▋        | 87.5M/528M [00:02<00:10, 43.6MB/s] 18%|█▊        | 92.5M/528M [00:03<00:12, 37.4MB/s] 18%|█▊        | 97.5M/528M [00:03<00:10, 41.1MB/s] 20%|█▉        | 104M/528M [00:03<00:09, 48.6MB/s]  21%|██        | 109M/528M [00:03<00:08, 49.5MB/s] 22%|██▏       | 116M/528M [00:03<00:07, 56.1MB/s] 23%|██▎       | 122M/528M [00:03<00:07, 54.8MB/s] 24%|██▍       | 127M/528M [00:03<00:09, 43.5MB/s] 25%|██▌       | 132M/528M [00:03<00:11, 37.0MB/s] 33%|███▎      | 172M/528M [00:04<00:03, 122MB/s]  39%|███▊      | 203M/528M [00:04<00:01, 170MB/s] 42%|████▏     | 223M/528M [00:04<00:02, 136MB/s] 45%|████▌     | 240M/528M [00:04<00:02, 143MB/s] 48%|████▊     | 256M/528M [00:04<00:02, 130MB/s] 51%|█████     | 270M/528M [00:04<00:02, 133MB/s] 54%|█████▍    | 285M/528M [00:05<00:02, 91.4MB/s] 56%|█████▌    | 296M/528M [00:05<00:03, 80.9MB/s] 58%|█████▊    | 306M/528M [00:05<00:03, 72.3MB/s] 59%|█████▉    | 314M/528M [00:05<00:03, 74.4MB/s] 61%|██████    | 322M/528M [00:05<00:02, 77.6MB/s] 68%|██████▊   | 361M/528M [00:05<00:01, 152MB/s]  76%|███████▌  | 400M/528M [00:05<00:00, 213MB/s] 80%|████████  | 423M/528M [00:06<00:00, 127MB/s] 84%|████████▎ | 442M/528M [00:06<00:00, 102MB/s] 87%|████████▋ | 457M/528M [00:06<00:00, 95.4MB/s] 89%|████████▉ | 469M/528M [00:06<00:00, 87.0MB/s] 91%|█████████ | 480M/528M [00:07<00:00, 78.7MB/s] 93%|█████████▎| 489M/528M [00:07<00:00, 81.2MB/s] 94%|█████████▍| 498M/528M [00:07<00:00, 82.3MB/s] 96%|█████████▌| 507M/528M [00:07<00:00, 70.6MB/s] 97%|█████████▋| 514M/528M [00:07<00:00, 60.3MB/s] 99%|█████████▉| 522M/528M [00:07<00:00, 63.1MB/s]100%|██████████| 528M/528M [00:08<00:00, 68.4MB/s]
+Downloading vgg_lpips model from https://heibox.uni-heidelberg.de/f/607503859c864bc1b30b/?dl=1 to efficientvit/utils/vgg.pth
+  0%|          | 0.00/7.29k [00:00<?, ?B/s]8.19kB [00:00, 809kB/s]                    
+loaded pretrained LPIPS loss from efficientvit/utils/vgg.pth
+Downloading: "https://github.com/mseitzer/pytorch-fid/releases/download/fid_weights/pt_inception-2015-12-05-6726825d.pth" to /root/.cache/torch/hub/checkpoints/pt_inception-2015-12-05-6726825d.pth
+  0%|          | 0.00/91.2M [00:00<?, ?B/s]  1%|          | 512k/91.2M [00:00<00:20, 4.63MB/s]  2%|▏         | 2.25M/91.2M [00:00<00:07, 12.3MB/s] 10%|█         | 9.25M/91.2M [00:00<00:02, 39.3MB/s] 14%|█▍        | 13.1M/91.2M [00:01<00:09, 8.92MB/s] 22%|██▏       | 20.2M/91.2M [00:01<00:04, 16.2MB/s] 32%|███▏      | 29.1M/91.2M [00:01<00:02, 26.6MB/s] 40%|████      | 36.5M/91.2M [00:01<00:01, 34.9MB/s] 48%|████▊     | 43.4M/91.2M [00:01<00:01, 41.9MB/s] 55%|█████▍    | 49.9M/91.2M [00:01<00:00, 46.5MB/s] 62%|██████▏   | 56.6M/91.2M [00:01<00:00, 44.1MB/s] 73%|███████▎  | 66.5M/91.2M [00:02<00:00, 57.0MB/s] 80%|████████  | 73.4M/91.2M [00:02<00:00, 60.4MB/s] 88%|████████▊ | 80.2M/91.2M [00:02<00:00, 63.2MB/s] 96%|█████████▌| 87.1M/91.2M [00:02<00:00, 64.1MB/s]100%|██████████| 91.2M/91.2M [00:02<00:00, 38.2MB/s]
+/workspace/code/deps/efficientvit/aecore/evaluator.py:41: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  mse = torch.mean((255 * (torch.tensor(img1) - torch.tensor(img2))) ** 2)
+valid info dict: {'valid_loss': 0.0, 'valid_l1_loss_wm': 0.12063542455434799, 'valid_perceptual_loss_wm': 0.2607421875, 'valid_l1_loss_ori': 0.12041015625, 'valid_perceptual_loss_ori': 0.36171875, 'valid_psnr_inmod_ori_ae': 21.955801010131836, 'valid_psnr_posthoc_ori_ae': 23.16474151611328, 'valid_mean_bit_acc': np.float32(0.9734375), 'valid_psnr_inmod_ori': 21.65274295806885, 'valid_ssim': 0.5251622200012207, 'valid_lpips': 0.3021700084209442}
+/workspace/code/deps/efficientvit/aecore/evaluator.py:41: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  mse = torch.mean((255 * (torch.tensor(img1) - torch.tensor(img2))) ** 2)
+valid info dict: {'valid_loss': 0.0, 'valid_l1_loss_wm': 0.13036927804350854, 'valid_perceptual_loss_wm': 0.359765625, 'valid_l1_loss_ori': 0.09814453125, 'valid_perceptual_loss_ori': 0.23505859375, 'valid_psnr_inmod_ori_ae': 23.24329948425293, 'valid_psnr_posthoc_ori_ae': 23.16474151611328, 'valid_mean_bit_acc': np.float32(0.9585937), 'valid_psnr_inmod_ori': 22.64258861541748, 'valid_ssim': 0.5557818412780762, 'valid_lpips': 0.21719780564308167}
+valid info dict: {'valid_loss': 0.0, 'valid_l1_loss_wm': 0.13134239092469216, 'valid_perceptual_loss_wm': 0.371875, 'valid_l1_loss_ori': 0.1001953125, 'valid_perceptual_loss_ori': 0.2302734375, 'valid_psnr_inmod_ori_ae': 22.99329948425293, 'valid_psnr_posthoc_ori_ae': 23.16474151611328, 'valid_mean_bit_acc': np.float32(0.9546875), 'valid_psnr_inmod_ori': 22.491206550598143, 'valid_ssim': 0.5363895297050476, 'valid_lpips': 0.21954374015331268}
+valid info dict: {'valid_loss': 0.0, 'valid_l1_loss_wm': 0.13266385719180107, 'valid_perceptual_loss_wm': 0.3740234375, 'valid_l1_loss_ori': 0.098291015625, 'valid_perceptual_loss_ori': 0.2203125, 'valid_psnr_inmod_ori_ae': 23.143301010131836, 'valid_psnr_posthoc_ori_ae': 23.16474151611328, 'valid_mean_bit_acc': np.float32(0.96796876), 'valid_psnr_inmod_ori': 22.594265747070313, 'valid_ssim': 0.5337296724319458, 'valid_lpips': 0.21675904095172882}
+valid info dict: {'valid_loss': 0.0, 'valid_l1_loss_wm': 0.13285812959074975, 'valid_perceptual_loss_wm': 0.3763671875, 'valid_l1_loss_ori': 0.0978515625, 'valid_perceptual_loss_ori': 0.21474609375, 'valid_psnr_inmod_ori_ae': 23.11829948425293, 'valid_psnr_posthoc_ori_ae': 23.16474151611328, 'valid_mean_bit_acc': np.float32(0.975), 'valid_psnr_inmod_ori': 22.637050437927247, 'valid_ssim': 0.5357219576835632, 'valid_lpips': 0.21002589166164398}
+save model to /workspace/runs/phaseN3_fidelite/checkpoint.pt at step 1000
+valid info dict: {'valid_loss': 0.0, 'valid_l1_loss_wm': 0.13195293843746186, 'valid_perceptual_loss_wm': 0.379296875, 'valid_l1_loss_ori': 0.096484375, 'valid_perceptual_loss_ori': 0.20986328125, 'valid_psnr_inmod_ori_ae': 23.24329948425293, 'valid_psnr_posthoc_ori_ae': 23.16474151611328, 'valid_mean_bit_acc': np.float32(0.94453126), 'valid_psnr_inmod_ori': 22.728793144226074, 'valid_ssim': 0.5362653732299805, 'valid_lpips': 0.21001635491847992}

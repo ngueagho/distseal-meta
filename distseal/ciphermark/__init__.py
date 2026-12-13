@@ -48,7 +48,9 @@ from .equation import (  # noqa: F401
     VerificationReport,
     Verdict,
     binomial_pvalue,
+    bonferroni_threshold,
 )
+from .guard import VerificationGuard, RateLimitExceeded  # noqa: F401
 from .msg_processor import CipherMarkMsgProcessor  # noqa: F401
 from .wam_ciphermark import CipherMarkWam, CipherMarkKeys, CipherMarkConfig  # noqa: F401
 

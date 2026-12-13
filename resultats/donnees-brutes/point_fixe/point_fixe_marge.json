@@ -1,0 +1,98 @@
+{
+  "n_images": 500,
+  "k_max": 10,
+  "marge": 0.03,
+  "hash_bits": 256,
+  "critere_exact": {
+    "fraction_convergee_au_tour_k": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fraction_convergee_en_3_tours": 0.0,
+    "tour_moyen_si_converge": null,
+    "distance_mediane_par_tour": [
+      78.0,
+      32.0,
+      31.0,
+      32.0,
+      31.5,
+      32.0,
+      32.0,
+      31.0,
+      32.0,
+      31.0
+    ],
+    "distance_moyenne_par_tour": [
+      77.394,
+      32.826,
+      32.39,
+      32.776,
+      32.872,
+      32.74,
+      32.79,
+      32.206,
+      32.55,
+      32.26
+    ]
+  },
+  "critere_avec_marge": {
+    "fraction_convergee_au_tour_k": [
+      0.038,
+      0.87,
+      0.952,
+      0.988,
+      0.994,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fraction_convergee_en_3_tours": 0.952,
+    "tour_moyen_si_converge": 2.158,
+    "distance_mediane_par_tour": [
+      9.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "distance_moyenne_par_tour": [
+      11.262,
+      0.2,
+      0.23,
+      0.2,
+      0.244,
+      0.206,
+      0.24,
+      0.242,
+      0.234,
+      0.256
+    ]
+  },
+  "bits_fiables_moyens_par_tour": [
+    90.32,
+    116.05,
+    115.954,
+    116.092,
+    115.834,
+    115.488,
+    116.092,
+    116.592,
+    116.482,
+    115.95
+  ]
+}

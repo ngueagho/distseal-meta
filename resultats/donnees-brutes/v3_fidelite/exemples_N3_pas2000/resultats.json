@@ -1,0 +1,29 @@
+{
+  "omega": "aleatoire",
+  "resultats": [
+    {
+      "classe": 207,
+      "erreurs_omega": 3,
+      "nbits": 64,
+      "psnr_vs_sans_omega": 26.744266042717154
+    },
+    {
+      "classe": 388,
+      "erreurs_omega": 3,
+      "nbits": 64,
+      "psnr_vs_sans_omega": 25.08373643356137
+    },
+    {
+      "classe": 417,
+      "erreurs_omega": 2,
+      "nbits": 64,
+      "psnr_vs_sans_omega": 22.907364488568632
+    },
+    {
+      "classe": 979,
+      "erreurs_omega": 2,
+      "nbits": 64,
+      "psnr_vs_sans_omega": 24.47782321149859
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+/usr/local/lib/python3.12/dist-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+warning: dist not init
+0
+len(val_dataset)=50000
+len(test_dataset)=50000
+/workspace/code/deps/efficientvit/diffusioncore/models/uvit.py:249: RuntimeWarning: divide by zero encountered in divide
+  self.snr = self.cum_alphas / self.cum_betas
+[distseal] 15:16:04 etages conditionnables : [2048, 1024, 1024, 512, 512, 256]
+[distseal] 15:16:08 conditionneur charge : 18 tenseurs, pas 1000
+[distseal] 15:16:08 decodeur affine restaure : 224/224 tenseurs modifies
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.12/dist-packages/lpips/weights/v0.1/alex.pth
+/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:929: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/torch/utils/checkpoint.py:85: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+[fidelite] 15:17:02 200/500  reste ~1 min
+[fidelite] 15:17:53 400/500  reste ~0 min
+[fidelite] 15:18:20 500/500  reste ~0 min
+[fidelite] 15:18:27 {
+  "conditionneur": "/workspace/ckpt/phaseN3_pas1250.pt",
+  "n_images": 500,
+  "fid_relatif_origine_vs_tatoue": 21.448854446411133,
+  "bit_acc": 0.96071875,
+  "psnr_vs_origine": {
+    "moyenne": 23.161139406204224,
+    "mediane": 23.480838775634766,
+    "min": 15.078207015991211,
+    "max": 28.65309715270996
+  },
+  "ssim_vs_origine": {
+    "moyenne": 0.5832808270454407,
+    "mediane": 0.5901763737201691,
+    "min": 0.3271622657775879,
+    "max": 0.7086806297302246
+  },
+  "lpips_vs_origine": {
+    "moyenne": 0.20769950751960278,
+    "mediane": 0.1842716857790947,
+    "min": 0.09326542168855667,
+    "max": 0.6276838183403015
+  },
+  "psnr_vs_sans_omega": {
+    "moyenne": 24.62938624191284,
+    "mediane": 24.584497451782227,
+    "min": 19.770980834960938,
+    "max": 30.257946014404297
+  }
+}

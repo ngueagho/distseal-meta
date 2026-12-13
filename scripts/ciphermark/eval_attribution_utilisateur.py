@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 
 from distseal.ciphermark import crypto
 from distseal.ciphermark.witness import WitnessField, WitnessConfig
-from distseal.ciphermark.equation import binomial_pvalue
+from distseal.ciphermark.equation import binomial_pvalue, bonferroni_threshold
 from distseal.ciphermark.registry import TraceRegistry
 
 
@@ -62,6 +62,10 @@ def main() -> int:
     ap.add_argument("--images-par-user", type=int, default=50)
     ap.add_argument("--nbits", type=int, default=64)
     ap.add_argument("--seuil-p", type=float, default=1e-6)
+    ap.add_argument("--bonferroni", action="store_true",
+                    help="divise le seuil par le nombre de cles testees "
+                         "(correction des tests multiples ; desactivee par "
+                         "defaut pour reproduire les chiffres du memoire)")
     # 0.031 = 2/64, la mediane mesuree de la chaine diffusion validee ;
     # 0.125 = 8/64, la mediane de la chaine autoregressive ;
     # 0.20 et 0.28 : marges de stress au-dela du mesure.
@@ -109,6 +113,11 @@ def main() -> int:
     for i in range(N):
         keystreams[i] = wfs[users[0]].keystream_bits(i)   # s_master commun
 
+    # Tests multiples : chaque image est confrontee a args.users cles.
+    seuil = (bonferroni_threshold(args.seuil_p, args.users) if args.bonferroni
+             else args.seuil_p)
+    log(f"seuil de p-valeur applique : {seuil:g}"
+        + (" (Bonferroni)" if args.bonferroni else ""))
     resultats = {}
     for ber in args.bers:
         rng_c = np.random.default_rng(args.seed + int(ber * 1e4) + 1)
@@ -127,7 +136,7 @@ def main() -> int:
         j_min = d.argmin(axis=0)
         d_min = d.min(axis=0)
         pv = np.array([binomial_pvalue(int(x), args.nbits) for x in d_min])
-        attribue = pv < args.seuil_p
+        attribue = pv < seuil
         correct = attribue & (j_min == vrai_j)
         faux = attribue & (j_min != vrai_j)
 
@@ -145,7 +154,7 @@ def main() -> int:
             "d_meilleure_autre_cle": {"mediane": float(np.median(d_meilleur_autre)),
                                       "min": int(d_meilleur_autre.min())},
             "marge_min": int((d_meilleur_autre - d_vrai).min()),
-            "non_tatoue_attribue_a_tort": float((pv_alea < args.seuil_p).mean()),
+            "non_tatoue_attribue_a_tort": float((pv_alea < seuil).mean()),
         }
         r = resultats[f"ber_{ber:.3f}"]
         log(f"BER {ber:.3f} : attribution {100*r['attribution_correcte']:6.2f} %  "
@@ -171,7 +180,8 @@ def main() -> int:
         f"{ok_aveugle}/{n_teste}")
 
     bilan = {"users": args.users, "images": N, "nbits": args.nbits,
-             "seuil_p": args.seuil_p, "canaux": resultats,
+             "seuil_p": args.seuil_p, "seuil_applique": seuil,
+             "bonferroni": args.bonferroni, "canaux": resultats,
              "identification_aveugle": f"{ok_aveugle}/{n_teste}"}
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w") as f:

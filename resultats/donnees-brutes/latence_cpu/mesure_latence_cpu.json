@@ -1,0 +1,26 @@
+{
+  "materiel": "CPU",
+  "taille_image": 256,
+  "n": 50,
+  "tatoueur_seul": {
+    "ms_mediane": 98.6795499920845,
+    "ms_moyenne": 99.08336841734126,
+    "ms_p95": 101.20375086553395
+  },
+  "hash_perceptuel": {
+    "ms_mediane": 44.11244799848646,
+    "ms_moyenne": 44.46904776152223,
+    "ms_p95": 46.9470082083717
+  },
+  "inscription_complete": {
+    "ms_mediane": 509.4511645147577,
+    "ms_moyenne": 529.9808947765268,
+    "ms_p95": 645.9629133227281
+  },
+  "iterations_point_fixe_moy": 3.0,
+  "verification_complete": {
+    "ms_mediane": 146.2963175144978,
+    "ms_moyenne": 151.65688733104616,
+    "ms_p95": 174.8891691153403
+  }
+}

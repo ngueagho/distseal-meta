@@ -36,3 +36,15 @@ if __name__ == "__main__":
     test_pvalue_extremes()
     test_verdicts()
     print("[equation] OK")
+
+
+def test_bonferroni_threshold():
+    from distseal.ciphermark.equation import bonferroni_threshold
+    assert bonferroni_threshold(1e-6, 1) == 1e-6
+    assert abs(bonferroni_threshold(1e-6, 100) - 1e-8) < 1e-20
+    try:
+        bonferroni_threshold(1e-6, 0)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("n_keys = 0 aurait du lever ValueError")

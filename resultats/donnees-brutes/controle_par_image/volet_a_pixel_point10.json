@@ -1,0 +1,47 @@
+{
+  "n_images": 5000,
+  "nbits": 64,
+  "psnr": 22.483856201171875,
+  "ssim": 0.9416480660438538,
+  "fixed_point_iters": 3.0,
+  "resultats": [
+    {
+      "attaque": "aucune",
+      "bit_acc_omega": 0.99956876039505,
+      "hash_stable": 0.9976,
+      "ber": 0.00043125,
+      "taux_authentic": 0.9976,
+      "p_median": 5.42101086242753e-20,
+      "verdicts": {
+        "authentic": 4988,
+        "no_wm": 12
+      }
+    },
+    {
+      "attaque": "jpeg_q30",
+      "bit_acc_omega": 0.9993312358856201,
+      "hash_stable": 0.9568,
+      "ber": 0.00066875,
+      "taux_authentic": 0.9566,
+      "p_median": 5.42101086242753e-20,
+      "verdicts": {
+        "authentic": 4783,
+        "no_wm": 216,
+        "light_edit": 1
+      }
+    },
+    {
+      "attaque": "bruit_std0.1",
+      "bit_acc_omega": 0.9975406527519226,
+      "hash_stable": 0.8658,
+      "ber": 0.002459375,
+      "taux_authentic": 0.8652,
+      "p_median": 5.42101086242753e-20,
+      "verdicts": {
+        "authentic": 4326,
+        "no_wm": 671,
+        "light_edit": 3
+      }
+    }
+  ]
+}

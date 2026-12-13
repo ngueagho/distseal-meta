@@ -1,0 +1,69 @@
+Configuration: run_dir: /workspace/runs/phaseN3b_fidelite_lr1e4
+imagenet:
+  data_dir: /workspace/corpus-train512
+  batch_size: 2
+  n_worker: 16
+model: dc-ae-f64c128-in-1.0
+resume: true
+resume_path: /workspace/ckpt/phaseD512_degele_final.pt
+resume_schedule: false
+resume_optimizer: false
+omega_nbits: 64
+freeze_decoder: false
+omega_gamma_max: 0.3
+omega_beta_max: 0.1
+latent_watermarker: false
+watermarker_ckpt_path: /workspace/ckpt/base_64bits.pth
+watermarker_scaling_w: 0.1152
+extractor_weight: 0.5
+perceptual_weight: 1.0
+pixel_weight: 1.0
+reconstruction_weight_wm: 0.0
+reconstruction_weight_ori: 1.0
+resolution: 512
+train_dataset: imagenet
+max_steps: 3000
+num_batches: 10
+evaluate_steps: 250
+save_checkpoint_steps: 1000
+use_eval_mode_in_train: false
+clip_grad: 1
+compute_fid: false
+log: true
+amp: bf16
+lr_scheduler:
+  name: constant_with_warmup
+  warmup_steps: 200
+optimizer:
+  betas:
+  - 0.9
+  - 0.999
+  lr: 0.0001
+  name: adamw
+omega_lr: 0.0002
+
+/usr/local/lib/python3.12/dist-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+warning: dist not init
+len(train_dataset)=12025
+len(val_dataset)=0
+len(test_dataset)=200
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[CipherMark] decodeur conditionne sur Omega (64 bits) -- 6 etages [2048, 1024, 1024, 512, 512, 256], 2.91 M parametres, gamma_max=0.3 beta_max=0.1
+len(train_dataset)=12025
+len(val_dataset)=0
+len(test_dataset)=200
+run_dir: /workspace/runs/phaseN3b_fidelite_lr1e4loading checkpoint /workspace/ckpt/phaseD512_degele_final.pt
+resume_optimizer=false : poids repris, etat de l'optimiseur ignore (les parametres entrainables ont change de phase)
+checkpoint /workspace/ckpt/phaseD512_degele_final.pt loaded
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+loaded pretrained LPIPS loss from efficientvit/utils/vgg.pth
+/workspace/code/deps/efficientvit/aecore/evaluator.py:41: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  mse = torch.mean((255 * (torch.tensor(img1) - torch.tensor(img2))) ** 2)
+valid info dict: {'valid_loss': 0.0, 'valid_l1_loss_wm': 0.12063542455434799, 'valid_perceptual_loss_wm': 0.2607421875, 'valid_l1_loss_ori': 0.12041015625, 'valid_perceptual_loss_ori': 0.36171875, 'valid_psnr_inmod_ori_ae': 21.955801010131836, 'valid_psnr_posthoc_ori_ae': 23.16474151611328, 'valid_mean_bit_acc': np.float32(0.9734375), 'valid_psnr_inmod_ori': 21.65274295806885, 'valid_ssim': 0.5251622200012207, 'valid_lpips': 0.3021700084209442}
+valid info dict: {'valid_loss': 0.0, 'valid_l1_loss_wm': 0.1446225345134735, 'valid_perceptual_loss_wm': 0.39453125, 'valid_l1_loss_ori': 0.123681640625, 'valid_perceptual_loss_ori': 0.2958984375, 'valid_psnr_inmod_ori_ae': 21.35580062866211, 'valid_psnr_posthoc_ori_ae': 23.16474151611328, 'valid_mean_bit_acc': np.float32(0.94453126), 'valid_psnr_inmod_ori': 21.16911163330078, 'valid_ssim': 0.4825614392757416, 'valid_lpips': 0.27023062109947205}
+valid info dict: {'valid_loss': 0.0, 'valid_l1_loss_wm': 0.15305780470371247, 'valid_perceptual_loss_wm': 0.4185546875, 'valid_l1_loss_ori': 0.131494140625, 'valid_perceptual_loss_ori': 0.3166015625, 'valid_psnr_inmod_ori_ae': 20.780799865722656, 'valid_psnr_posthoc_ori_ae': 23.16474151611328, 'valid_mean_bit_acc': np.float32(0.89921874), 'valid_psnr_inmod_ori': 20.672609901428224, 'valid_ssim': 0.438514769077301, 'valid_lpips': 0.28819727897644043}
+valid info dict: {'valid_loss': 0.0, 'valid_l1_loss_wm': 0.15105579048395157, 'valid_perceptual_loss_wm': 0.4240234375, 'valid_l1_loss_ori': 0.134033203125, 'valid_perceptual_loss_ori': 0.32265625, 'valid_psnr_inmod_ori_ae': 20.630800247192383, 'valid_psnr_posthoc_ori_ae': 23.16474151611328, 'valid_mean_bit_acc': np.float32(0.9273437), 'valid_psnr_inmod_ori': 20.553667259216308, 'valid_ssim': 0.4272235035896301, 'valid_lpips': 0.305551141500473}

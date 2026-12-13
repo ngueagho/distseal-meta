@@ -83,8 +83,9 @@ def test_embed_remplit_le_registre():
     for iid, pi in zip(out["image_ids"], out["parity"]):
         entry = cm.registry.get(iid)
         assert entry is not None
-        assert entry.parity == pi
-        assert len(entry.parity) == 32          # nsym octets
+        # mode comparaison (defaut) : plus de parite stockee, h_ref a la place
+        assert entry.parity is None and pi is None
+        assert len(cm.registry.h_ref_for(iid)) == N_BITS // 8
         assert entry.n_bits == N_BITS
 
 

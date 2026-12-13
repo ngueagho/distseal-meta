@@ -1,0 +1,76 @@
+{
+  "n_images": 5000,
+  "nbits": 64,
+  "resultats": [
+    {
+      "attaque": "reference_honnete",
+      "n": 5000,
+      "faux_authentic": 4994,
+      "ber_moyen": 0.001078125,
+      "verdicts": {
+        "authentic": 4994,
+        "no_wm": 6
+      },
+      "note": "doit etre 100 % AUTHENTIC -- sinon le reste n'a pas de sens"
+    },
+    {
+      "attaque": "A_transplantation",
+      "n": 5000,
+      "faux_authentic": 11,
+      "ber_moyen": 0.013028125,
+      "verdicts": {
+        "light_edit": 1,
+        "authentic": 11,
+        "no_wm": 4988
+      },
+      "note": "la dependance au contenu doit la rendre inoperante"
+    },
+    {
+      "attaque": "B_rejeu_autre_nonce",
+      "n": 5000,
+      "faux_authentic": 0,
+      "ber_moyen": 0.499540625,
+      "verdicts": {
+        "heavy_edit": 1,
+        "no_wm": 4999
+      },
+      "note": "le nonce fixe le keystream : un mauvais nonce doit echouer"
+    },
+    {
+      "attaque": "C_mixup",
+      "n": 5000,
+      "faux_authentic": 0,
+      "ber_moyen": 0.500271875,
+      "verdicts": {
+        "no_wm": 5000
+      },
+      "note": "efficace contre les tatouages content-agnostiques"
+    },
+    {
+      "attaque": "D_collage_vu_par_A",
+      "n": 5000,
+      "faux_authentic": 6,
+      "ber_moyen": 0.27290625,
+      "verdicts": {
+        "authentic": 6,
+        "no_wm": 184,
+        "heavy_edit": 2716,
+        "light_edit": 2094
+      },
+      "note": "moyenne de deux identites"
+    },
+    {
+      "attaque": "D_collage_vu_par_B",
+      "n": 5000,
+      "faux_authentic": 1,
+      "ber_moyen": 0.27234375,
+      "verdicts": {
+        "authentic": 1,
+        "no_wm": 185,
+        "heavy_edit": 2676,
+        "light_edit": 2138
+      },
+      "note": "moyenne de deux identites"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "conditionneur": "/workspace/ckpt/phaseN3_pas2000.pt",
+  "n_images": 500,
+  "fid_relatif_origine_vs_tatoue": 18.776212692260742,
+  "bit_acc": 0.959875,
+  "psnr_vs_origine": {
+    "moyenne": 23.414831325531004,
+    "mediane": 23.809362411499023,
+    "min": 15.18974494934082,
+    "max": 28.951026916503906
+  },
+  "ssim_vs_origine": {
+    "moyenne": 0.5885954912304878,
+    "mediane": 0.5954039990901947,
+    "min": 0.34090346097946167,
+    "max": 0.7203949689865112
+  },
+  "lpips_vs_origine": {
+    "moyenne": 0.19316126476228238,
+    "mediane": 0.17075976729393005,
+    "min": 0.08569855988025665,
+    "max": 0.6110448241233826
+  },
+  "psnr_vs_sans_omega": {
+    "moyenne": 24.738551448822022,
+    "mediane": 24.70605754852295,
+    "min": 20.10014533996582,
+    "max": 30.2988338470459
+  }
+}

@@ -281,12 +281,16 @@ class CipherMarkWam(nn.Module):
         # h_ref doit etre EXACTEMENT le hash dont Omega a ete derive, sinon le
         # tag attendu par le verifieur ne correspondra pas a celui grave.
         h_ref = h_used if self.cfg.hamming_threshold > 0 else [None] * B
+        # La parite ne sert qu'au mode historique de correction RS : en mode
+        # comparaison elle n'est plus stockee (32 octets de moins par entree).
+        parity_stockee = ([None] * B if self.cfg.hamming_threshold > 0
+                          else parity)
 
         # BD[nonce] <- (pi, h_ref, metadonnees). Le registre refuse un nonce deja vu.
         # Une transaction pour le batch : atomique, et sans un commit par image.
         self.registry.put_many(
             [(iid, pi, self.cfg.n_bits, self.phash.rs.nsym, hr)
-             for iid, pi, hr in zip(image_ids, parity, h_ref)],
+             for iid, pi, hr in zip(image_ids, parity_stockee, h_ref)],
             session=self.cfg.session,
         )
 
@@ -298,7 +302,7 @@ class CipherMarkWam(nn.Module):
             "converged": converged,
             "fp_trace": self._fp_trace,
             "h_bytes": h_bytes,
-            "parity": parity,
+            "parity": parity_stockee,
         }
 
     # ------------------------------------------------------------- verify ---

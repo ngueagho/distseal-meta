@@ -1,0 +1,30 @@
+{
+  "conditionneur": "/workspace/ckpt/phaseD512_degele_final.pt",
+  "n_images": 500,
+  "fid_relatif_origine_vs_tatoue": 74.24005889892578,
+  "bit_acc": 0.97215625,
+  "psnr_vs_origine": {
+    "moyenne": 21.892090852737425,
+    "mediane": 22.11128520965576,
+    "min": 15.028433799743652,
+    "max": 27.39019203186035
+  },
+  "ssim_vs_origine": {
+    "moyenne": 0.5817142205834389,
+    "mediane": 0.5912955403327942,
+    "min": 0.32647424936294556,
+    "max": 0.7334086894989014
+  },
+  "lpips_vs_origine": {
+    "moyenne": 0.292715963691473,
+    "mediane": 0.2759852856397629,
+    "min": 0.1465732902288437,
+    "max": 0.6194608211517334
+  },
+  "psnr_vs_sans_omega": {
+    "moyenne": 24.697804733276367,
+    "mediane": 24.791276931762695,
+    "min": 19.812313079833984,
+    "max": 29.76077651977539
+  }
+}

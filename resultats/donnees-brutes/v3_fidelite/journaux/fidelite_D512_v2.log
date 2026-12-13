@@ -1,0 +1,64 @@
+/usr/local/lib/python3.12/dist-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+warning: dist not init
+0
+len(val_dataset)=50000
+len(test_dataset)=50000
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+/workspace/code/deps/efficientvit/diffusioncore/models/uvit.py:249: RuntimeWarning: divide by zero encountered in divide
+  self.snr = self.cum_alphas / self.cum_betas
+[distseal] 14:30:25 etages conditionnables : [2048, 1024, 1024, 512, 512, 256]
+[distseal] 14:30:29 conditionneur charge : 18 tenseurs, pas 20000
+[distseal] 14:30:30 decodeur affine restaure : 224/224 tenseurs modifies
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Downloading: "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth" to /root/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth
+  0%|          | 0.00/233M [00:00<?, ?B/s]  0%|          | 896k/233M [00:00<00:28, 8.56MB/s]  2%|▏         | 5.25M/233M [00:00<00:07, 29.9MB/s]  7%|▋         | 17.1M/233M [00:00<00:03, 72.3MB/s] 11%|█         | 26.1M/233M [00:00<00:02, 80.8MB/s] 15%|█▌        | 35.1M/233M [00:00<00:02, 85.6MB/s] 19%|█▉        | 45.4M/233M [00:00<00:02, 92.9MB/s] 25%|██▌       | 58.9M/233M [00:00<00:01, 109MB/s]  35%|███▍      | 80.8M/233M [00:00<00:01, 147MB/s] 41%|████      | 95.1M/233M [00:00<00:00, 148MB/s] 47%|████▋     | 109M/233M [00:01<00:00, 142MB/s]  53%|█████▎    | 123M/233M [00:01<00:00, 139MB/s] 60%|██████    | 140M/233M [00:01<00:00, 126MB/s] 65%|██████▌   | 153M/233M [00:01<00:00, 127MB/s] 71%|███████▏  | 167M/233M [00:01<00:00, 132MB/s] 81%|████████▏ | 190M/233M [00:01<00:00, 163MB/s] 91%|█████████ | 211M/233M [00:01<00:00, 180MB/s] 98%|█████████▊| 229M/233M [00:01<00:00, 176MB/s]100%|██████████| 233M/233M [00:01<00:00, 134MB/s]
+Loading model from: /usr/local/lib/python3.12/dist-packages/lpips/weights/v0.1/alex.pth
+Downloading: "https://github.com/toshas/torch-fidelity/releases/download/v0.2.0/weights-inception-2015-12-05-6726825d.pth" to /root/.cache/torch/hub/checkpoints/weights-inception-2015-12-05-6726825d.pth
+  0%|          | 0.00/91.2M [00:00<?, ?B/s]  0%|          | 256k/91.2M [00:00<00:42, 2.22MB/s]  1%|▏         | 1.25M/91.2M [00:00<00:14, 6.39MB/s]  7%|▋         | 6.38M/91.2M [00:00<00:03, 26.5MB/s] 27%|██▋       | 24.8M/91.2M [00:00<00:00, 89.2MB/s] 48%|████▊     | 44.1M/91.2M [00:00<00:00, 124MB/s]  67%|██████▋   | 61.2M/91.2M [00:00<00:00, 141MB/s] 92%|█████████▏| 83.9M/91.2M [00:00<00:00, 171MB/s]100%|██████████| 91.2M/91.2M [00:00<00:00, 123MB/s]
+/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:929: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/torch/utils/checkpoint.py:85: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:929: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/torch/utils/checkpoint.py:85: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+[fidelite] 14:32:32 200/500  reste ~3 min
+[fidelite] 14:34:24 400/500  reste ~1 min
+[fidelite] 14:35:24 500/500  reste ~0 min
+[fidelite] 14:35:33 {
+  "conditionneur": "/workspace/ckpt/phaseD512_degele_final.pt",
+  "n_images": 500,
+  "fid_relatif_origine_vs_tatoue": 74.24005889892578,
+  "bit_acc": 0.97215625,
+  "psnr_vs_origine": {
+    "moyenne": 21.892090852737425,
+    "mediane": 22.11128520965576,
+    "min": 15.028433799743652,
+    "max": 27.39019203186035
+  },
+  "ssim_vs_origine": {
+    "moyenne": 0.5817142205834389,
+    "mediane": 0.5912955403327942,
+    "min": 0.32647424936294556,
+    "max": 0.7334086894989014
+  },
+  "lpips_vs_origine": {
+    "moyenne": 0.292715963691473,
+    "mediane": 0.2759852856397629,
+    "min": 0.1465732902288437,
+    "max": 0.6194608211517334
+  },
+  "psnr_vs_sans_omega": {
+    "moyenne": 24.697804733276367,
+    "mediane": 24.791276931762695,
+    "min": 19.812313079833984,
+    "max": 29.76077651977539
+  }
+}

@@ -86,6 +86,20 @@ def binomial_pvalue(d: int, n: int) -> float:
     return math.exp(log_total)
 
 
+def bonferroni_threshold(alpha: float, n_keys: int) -> float:
+    """
+    Seuil de p-valeur a appliquer quand on teste une image contre n_keys cles
+    (balayage du registre a la recherche de l'auteur). Sans correction, la
+    probabilite qu'une image NON tatouee passe pres d'une des n_keys cles est
+    multipliee par n_keys : 0,02 % de non tatouees acceptees avec 100 cles au
+    canal le plus degrade (memoire, chapitre 3). Diviser alpha par n_keys
+    ramene ce risque global sous alpha.
+    """
+    if n_keys < 1:
+        raise ValueError("n_keys doit etre >= 1")
+    return alpha / n_keys
+
+
 def _logaddexp(a: float, b: float) -> float:
     if a == -math.inf:
         return b

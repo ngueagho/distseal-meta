@@ -1,0 +1,60 @@
+/usr/local/lib/python3.12/dist-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+[eval] 13:55:14 device=cuda  checkpoint=/workspace/ckpt/phaseK.pth
+[eval] 13:55:19 scaling_w rejoue a l'epoque 40 : 0.1152 (statique) -> 0.1152 (effectif)
+[eval] 13:55:20 Wam charge : nbits=64, img_size=256, scaling_w effectif=0.1152
+Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+[eval] 13:55:32 PHash backbone : DINOv2-small REEL
+[eval] 13:55:43 5000 traitements sur 5025 images distinctes depuis corpus-coco-5000/toutes
+[eval] 13:55:43 8 conditions a evaluer
+[eval] 13:56:34 lot 10/250  3.9 img/s  reste ~21 min
+[eval] 13:57:29 lot 20/250  3.8 img/s  reste ~20 min
+[eval] 13:58:15 lot 30/250  3.9 img/s  reste ~19 min
+[eval] 13:59:11 lot 40/250  3.8 img/s  reste ~18 min
+[eval] 14:00:01 lot 50/250  3.9 img/s  reste ~17 min
+[eval] 14:00:57 lot 60/250  3.8 img/s  reste ~17 min
+[eval] 14:01:55 lot 70/250  3.8 img/s  reste ~16 min
+[eval] 14:02:53 lot 80/250  3.7 img/s  reste ~15 min
+[eval] 14:03:54 lot 90/250  3.7 img/s  reste ~15 min
+[eval] 14:04:52 lot 100/250  3.6 img/s  reste ~14 min
+[eval] 14:05:49 lot 110/250  3.6 img/s  reste ~13 min
+[eval] 14:06:40 lot 120/250  3.7 img/s  reste ~12 min
+[eval] 14:07:45 lot 130/250  3.6 img/s  reste ~11 min
+[eval] 14:08:51 lot 140/250  3.6 img/s  reste ~10 min
+[eval] 14:09:59 lot 150/250  3.5 img/s  reste ~10 min
+[eval] 14:11:04 lot 160/250  3.5 img/s  reste ~9 min
+[eval] 14:12:10 lot 170/250  3.4 img/s  reste ~8 min
+[eval] 14:13:17 lot 180/250  3.4 img/s  reste ~7 min
+[eval] 14:14:26 lot 190/250  3.4 img/s  reste ~6 min
+[eval] 14:15:23 lot 200/250  3.4 img/s  reste ~5 min
+[eval] 14:16:20 lot 210/250  3.4 img/s  reste ~4 min
+[eval] 14:17:17 lot 220/250  3.4 img/s  reste ~3 min
+[eval] 14:18:14 lot 230/250  3.4 img/s  reste ~2 min
+[eval] 14:19:13 lot 240/250  3.4 img/s  reste ~1 min
+[eval] 14:20:10 lot 250/250  3.4 img/s  reste ~0 min
+
+================================================================================================
+CipherMark -- recuperation sur 5000 images, nbits=64
+qualite du filigrane : PSNR 22.03 dB  SSIM 0.936  |  point fixe : 3.00 iters, 0% converges
+================================================================================================
+attaque           bit_acc  hash ok      BER    AUTH      p med
+------------------------------------------------------------------------------------------------
+aucune             0.9990    100%   0.0010   100%   5.42e-20
+jpeg_q30           0.9987      7%   0.0013    98%   5.42e-20
+crop_0.9           0.9832      4%   0.0168    98%   3.52e-18
+crop_0.7           0.9086      0%   0.0914    53%   4.51e-12
+crop_0.5           0.7498      0%   0.2502     0%   3.87e-05
+rotation_5         0.9953      1%   0.0047    92%   5.42e-20
+retournement_h     0.8323     14%   0.1677     8%   9.98e-09
+bruit_std0.1       0.9975      1%   0.0025    87%   5.42e-20
+================================================================================================
+bit_acc = fraction des bits d'Omega relus correctement
+hash ok = fraction des images dont le hash corrige redonne la reference
+BER     = ecart final au tag recalcule (c'est LUI qui decide du verdict)
+[eval] 14:20:10 resultats ecrits dans /workspace/v3/passives_phaseK.json

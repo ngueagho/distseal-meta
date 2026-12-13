@@ -1,0 +1,113 @@
+{
+  "n_images": 5000,
+  "nbits": 64,
+  "psnr": 21.976680755615234,
+  "ssim": 0.9351314306259155,
+  "fixed_point_iters": 3.0,
+  "resultats": [
+    {
+      "attaque": "aucune",
+      "bit_acc_omega": 0.9991406202316284,
+      "hash_stable": 1.0,
+      "ber": 0.000859375,
+      "taux_authentic": 0.998,
+      "p_median": 5.42101086242753e-20,
+      "verdicts": {
+        "authentic": 4990,
+        "no_wm": 10
+      }
+    },
+    {
+      "attaque": "jpeg_q30",
+      "bit_acc_omega": 0.9988874793052673,
+      "hash_stable": 0.0786,
+      "ber": 0.0011125,
+      "taux_authentic": 0.9788,
+      "p_median": 5.42101086242753e-20,
+      "verdicts": {
+        "light_edit": 1,
+        "authentic": 4894,
+        "no_wm": 105
+      }
+    },
+    {
+      "attaque": "crop_0.9",
+      "bit_acc_omega": 0.9737406373023987,
+      "hash_stable": 0.036,
+      "ber": 0.026259375,
+      "taux_authentic": 0.9626,
+      "p_median": 3.523657060577878e-18,
+      "verdicts": {
+        "light_edit": 70,
+        "authentic": 4813,
+        "no_wm": 117
+      }
+    },
+    {
+      "attaque": "crop_0.7",
+      "bit_acc_omega": 0.8885406255722046,
+      "hash_stable": 0.0024,
+      "ber": 0.111459375,
+      "taux_authentic": 0.374,
+      "p_median": 3.819070672770122e-11,
+      "verdicts": {
+        "light_edit": 2307,
+        "authentic": 1870,
+        "heavy_edit": 14,
+        "no_wm": 809
+      }
+    },
+    {
+      "attaque": "crop_0.5",
+      "bit_acc_omega": 0.7341750264167786,
+      "hash_stable": 0.0004,
+      "ber": 0.265825,
+      "taux_authentic": 0.0004,
+      "p_median": 0.00011344119144164025,
+      "verdicts": {
+        "light_edit": 1120,
+        "authentic": 2,
+        "heavy_edit": 1223,
+        "no_wm": 2655
+      }
+    },
+    {
+      "attaque": "rotation_5",
+      "bit_acc_omega": 0.995018720626831,
+      "hash_stable": 0.0038,
+      "ber": 0.00498125,
+      "taux_authentic": 0.9054,
+      "p_median": 5.42101086242753e-20,
+      "verdicts": {
+        "authentic": 4527,
+        "no_wm": 473
+      }
+    },
+    {
+      "attaque": "retournement_h",
+      "bit_acc_omega": 0.996121883392334,
+      "hash_stable": 0.1336,
+      "ber": 0.003878125,
+      "taux_authentic": 0.9934,
+      "p_median": 5.42101086242753e-20,
+      "verdicts": {
+        "light_edit": 3,
+        "authentic": 4967,
+        "no_wm": 30
+      }
+    },
+    {
+      "attaque": "bruit_std0.1",
+      "bit_acc_omega": 0.9980093836784363,
+      "hash_stable": 0.0084,
+      "ber": 0.001990625,
+      "taux_authentic": 0.8868,
+      "p_median": 5.42101086242753e-20,
+      "verdicts": {
+        "light_edit": 1,
+        "authentic": 4434,
+        "no_wm": 565
+      }
+    }
+  ]
+}

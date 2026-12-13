@@ -157,6 +157,8 @@ def build_attacks():
     for a in (2, 5, 10):
         r = geometric.Rotate()
         A.append((f"rotation_{a}", lambda x, r=r, a=a: r(x, None, angle=a)[0]))
+    # Retournement horizontal (V3, tache 1d).
+    A.append(("retournement_h", lambda x: torch.flip(x, dims=[-1])))
     for f in (0.8, 1.2):
         b = valuemetric.Brightness()
         A.append((f"lumin_{f}", lambda x, b=b, f=f: b(x, None, f)[0]))
@@ -190,6 +192,10 @@ def main() -> int:
                          "vingt-quatre heures alors qu'une seule famille est "
                          "neuve. Le temoin 'aucune' est toujours conserve.")
     ap.add_argument("--out", default="runs/eval_recovery_robustness.json")
+    ap.add_argument("--par-image", default=None,
+                    help="CSV d'une ligne par image et par attaque : d_Omega, "
+                         "d_hash, verdict, et l'ancien critere (egalite exacte "
+                         "du hash apres correction Reed-Solomon)")
     args = ap.parse_args()
 
     torch.set_num_threads(max(1, os.cpu_count() - 1))
@@ -229,6 +235,7 @@ def main() -> int:
     acc = {name: {"bit_acc": [], "ber": [], "verdicts": [], "hash_stable": [], "p": []}
            for name, _ in attacks}
     psnr_all, ssim_all, iters_all, conv_all = [], [], [], []
+    lignes = []          # sortie par image (--par-image)
 
     nb = (len(files) + args.batch - 1) // args.batch
     t_debut = time.time()
@@ -262,13 +269,49 @@ def main() -> int:
                 acc[name]["bit_acc"] += list((om == ot).astype(np.float32).mean(axis=1))
                 # 2) le hash reste-t-il stable ?
                 h_obs = cm._phash_bytes(x)
-                h_hat = cm._corrige(h_obs, [registry.parity_for(i) for i in ids])
-                acc[name]["hash_stable"] += [int(h_hat[k] == h_ref[k]) for k in range(len(ids))]
+                if cm.cfg.hamming_threshold > 0:
+                    # mode comparaison : plus de parite stockee, le hash est
+                    # "stable" s'il reste a distance <= tau de la reference
+                    # QUE LE VERIFIEUR CONSULTE : h_Omega, lu dans le registre
+                    # (h_ref ci-dessus est le hash de l'image finale, apres la
+                    # derniere iteration de la boucle, et n'est pas stocke).
+                    tau = round(cm.cfg.hamming_threshold * cm.phash.n_bits)
+                    h_verif = [registry.h_ref_for(i) for i in ids]
+                    acc[name]["hash_stable"] += [
+                        int(cm._bit_distance(h_obs[k], h_verif[k]) <= tau)
+                        for k in range(len(ids))]
+                else:
+                    h_hat = cm._corrige(h_obs, [registry.parity_for(i) for i in ids])
+                    acc[name]["hash_stable"] += [int(h_hat[k] == h_ref[k])
+                                                 for k in range(len(ids))]
                 # 3) verdict complet
-                for r in cm.verify(x, ids):
+                rapports = cm.verify(x, ids)
+                for r in rapports:
                     acc[name]["ber"].append(r.ber)
                     acc[name]["verdicts"].append(r.verdict.value)
                     acc[name]["p"].append(r.p_value)
+                if args.par_image:
+                    tau = round(cm.cfg.hamming_threshold * cm.phash.n_bits)
+                    # ancien critere, colonne hash_stable de la version 1,
+                    # calcule comme en aout : egalite EXACTE, apres correction
+                    # Reed-Solomon, avec le hash de l'image finale
+                    h_rs = cm._corrige(h_obs, cm._parity(h_ref))
+                    faux_inscrit = (om != ot).sum(axis=1)
+                    h_verif = [registry.h_ref_for(i) for i in ids]
+                    for k, r in enumerate(rapports):
+                        # d_hash : distance a la reference du verifieur
+                        d_h = cm._bit_distance(h_obs[k], h_verif[k])
+                        lignes.append({
+                            "image": bi * args.batch + k,
+                            "fichier": os.path.basename(files[bi * args.batch + k]),
+                            "attaque": name,
+                            "d_omega": int(round(r.ber * nbits)),
+                            "bits_faux_vs_omega_inscrit": int(faux_inscrit[k]),
+                            "d_hash": d_h,
+                            "tau": tau,
+                            "hash_dans_tau": int(d_h <= tau),
+                            "hash_identique_apres_RS": int(h_rs[k] == h_ref[k]),
+                            "verdict": r.verdict.value})
             except Exception as exc:
                 log(f"  attaque {name} en echec : {exc!r}")
         if (bi + 1) % 10 == 0 or bi + 1 == nb:
@@ -312,6 +355,13 @@ def main() -> int:
                    "fixed_point_iters": float(np.mean(iters_all)),
                    "resultats": rows}, f, indent=2)
     log(f"resultats ecrits dans {args.out}")
+    if args.par_image and lignes:
+        import csv
+        os.makedirs(os.path.dirname(args.par_image) or ".", exist_ok=True)
+        with open(args.par_image, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(lignes[0].keys()))
+            w.writeheader(); w.writerows(lignes)
+        log(f"{len(lignes)} lignes par image ecrites dans {args.par_image}")
     return 0
 
 

@@ -1,0 +1,74 @@
+# ============================================================================
+# PHASE N3 -- FIDELITE (V3, tache 2) : enlever les stries du decodeur conditionne
+#
+# Les stries viennent de la cible : reconstruction_weight_wm = 1 et
+# reconstruction_weight_ori = 0 font imiter au decodeur l'image post-hoc
+# (22,5 dB face a l'original), texture du tatoueur comprise. Ici la cible de
+# reconstruction devient le decodeur d'ORIGINE (LPIPS + L1, poids 1), et seule
+# la BCE de l'extracteur (poids 0,5) porte Omega. Depart : fin de D-512 degele.
+# Arrete au pas 1250 (plafond de PSNR) ; checkpoint du pas 1000 repris par
+# phaseN3_suite.yaml.
+# ============================================================================
+run_dir: /workspace/runs/phaseN3_fidelite
+
+imagenet:
+    data_dir: /workspace/corpus-train512
+    batch_size: 2
+    n_worker: 16
+
+model: dc-ae-f64c128-in-1.0
+
+# --- on repart du run gele, pas de l'archive 256 px --------------------------
+resume: true
+resume_path: /workspace/ckpt/phaseD512_degele_final.pt
+# Ces deux drapeaux valaient false au DEMARRAGE, quand la source etait le run
+# gele : compteur de pas remis a zero, et etat d'optimiseur ignore parce que
+# le gel ne laissait qu'un seul groupe de parametres, contre deux ici.
+#
+# Ils passent a true apres l'eviction du 2026-08-28 13:18. run_dir contient
+# desormais checkpoint.pt issu de CETTE phase, avec les memes deux groupes :
+# le trainer le trouve avant resume_path et la reprise est alors compatible.
+# Les laisser a false relancerait le compteur a zero et jetterait les moments
+# d'Adam accumules sur 6000 pas.
+resume_schedule: false
+resume_optimizer: false
+
+# --- le changement, et le seul ----------------------------------------------
+omega_nbits: 64
+freeze_decoder: false
+omega_gamma_max: 0.3
+omega_beta_max: 0.1
+
+# --- watermarker enseignant (identique a la phase D) -------------------------
+latent_watermarker: false
+watermarker_ckpt_path: /workspace/ckpt/base_64bits.pth
+watermarker_scaling_w: 0.1152
+
+# --- pertes (identiques a la phase D) ----------------------------------------
+extractor_weight: 0.5
+perceptual_weight: 1.0
+pixel_weight: 1.0
+reconstruction_weight_wm: 0.0
+reconstruction_weight_ori: 1.0
+
+resolution: 512
+train_dataset: imagenet
+
+max_steps: 4000
+num_batches: 10
+evaluate_steps: 250
+save_checkpoint_steps: 1000
+use_eval_mode_in_train: false
+clip_grad: 1
+compute_fid: false
+log: true
+amp: bf16
+
+lr_scheduler:
+    name: constant_with_warmup
+    warmup_steps: 200
+optimizer:
+    betas: [0.9, 0.999]
+    lr: 0.00002
+    name: adamw
+omega_lr: 0.0002

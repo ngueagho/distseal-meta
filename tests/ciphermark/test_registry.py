@@ -91,3 +91,40 @@ def test_put_many_atomique():
     except NonceReuseError:
         pass
     assert len(reg) == 2 and reg.get(3) is None
+
+
+def test_parite_facultative_mode_comparaison():
+    """En mode comparaison, l'entree se passe de parite et garde h_ref."""
+    with TraceRegistry() as reg:
+        reg.put(nonce=3, parity=None, n_bits=64, rs_nsym=0, h_ref=b"\x01" * 32)
+        reg.put_many([(4, None, 64, 0, b"\x02" * 32, "alice")])
+        assert reg.get(3).parity is None
+        assert reg.h_ref_for(4) == b"\x02" * 32
+        assert reg.user_for(4) == "alice"
+        try:
+            reg.parity_for(3)
+        except KeyError:
+            pass
+        else:
+            raise AssertionError("parity_for aurait du lever KeyError")
+
+
+def test_migration_ancien_registre_parite_obligatoire(tmp_path=None):
+    """Un registre cree avec parity NOT NULL s'ouvre et accepte parity=None."""
+    import os
+    import sqlite3
+    import tempfile
+    d = tempfile.mkdtemp()
+    chemin = os.path.join(d, "ancien.db")
+    c = sqlite3.connect(chemin)
+    c.executescript("""
+        CREATE TABLE traces (nonce INTEGER PRIMARY KEY, parity BLOB NOT NULL,
+            n_bits INTEGER NOT NULL, rs_nsym INTEGER NOT NULL, h_ref BLOB,
+            session TEXT, created_at TEXT NOT NULL);
+        INSERT INTO traces VALUES (1, x'ab', 64, 32, NULL, 's', '2026-01-01');
+    """)
+    c.commit(); c.close()
+    with TraceRegistry(chemin) as reg:
+        assert reg.parity_for(1) == b"\xab"          # donnee conservee
+        reg.put(nonce=2, parity=None, n_bits=64, rs_nsym=0, h_ref=b"\x00" * 32)
+        assert len(reg) == 2
