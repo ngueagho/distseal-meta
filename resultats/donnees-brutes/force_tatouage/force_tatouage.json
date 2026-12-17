@@ -1,0 +1,260 @@
+{
+  "checkpoint": "ciphermark_64bits_checkpoint.pth",
+  "n_images": 200,
+  "scaling_w_reference": 0.11522409349774265,
+  "seuil_bits_faux": 6,
+  "forces": [
+    {
+      "facteur": 1.0,
+      "scaling_w": 0.11522409349774265,
+      "psnr_moyen": 22.501548767089844,
+      "ssim_moyen": 0.9447764754295349,
+      "attaques": {
+        "aucune": {
+          "bit_acc": 0.9996875,
+          "part_au_plus_6_faux": 1.0
+        },
+        "jpeg_q50": {
+          "bit_acc": 0.99953125,
+          "part_au_plus_6_faux": 1.0
+        },
+        "jpeg_q30": {
+          "bit_acc": 0.999609375,
+          "part_au_plus_6_faux": 1.0
+        },
+        "bruit_std0.05": {
+          "bit_acc": 0.99953125,
+          "part_au_plus_6_faux": 1.0
+        },
+        "crop_0.9": {
+          "bit_acc": 0.60078125,
+          "part_au_plus_6_faux": 0.0
+        }
+      }
+    },
+    {
+      "facteur": 0.9,
+      "scaling_w": 0.10370168414796839,
+      "psnr_moyen": 23.406810760498047,
+      "ssim_moyen": 0.9550825357437134,
+      "attaques": {
+        "aucune": {
+          "bit_acc": 0.999375,
+          "part_au_plus_6_faux": 1.0
+        },
+        "jpeg_q50": {
+          "bit_acc": 0.99921875,
+          "part_au_plus_6_faux": 1.0
+        },
+        "jpeg_q30": {
+          "bit_acc": 0.998828125,
+          "part_au_plus_6_faux": 1.0
+        },
+        "bruit_std0.05": {
+          "bit_acc": 0.9990625,
+          "part_au_plus_6_faux": 1.0
+        },
+        "crop_0.9": {
+          "bit_acc": 0.604609375,
+          "part_au_plus_6_faux": 0.0
+        }
+      }
+    },
+    {
+      "facteur": 0.8,
+      "scaling_w": 0.09217927479819413,
+      "psnr_moyen": 24.420297622680664,
+      "ssim_moyen": 0.9643996953964233,
+      "attaques": {
+        "aucune": {
+          "bit_acc": 0.99859375,
+          "part_au_plus_6_faux": 1.0
+        },
+        "jpeg_q50": {
+          "bit_acc": 0.99765625,
+          "part_au_plus_6_faux": 1.0
+        },
+        "jpeg_q30": {
+          "bit_acc": 0.99640625,
+          "part_au_plus_6_faux": 1.0
+        },
+        "bruit_std0.05": {
+          "bit_acc": 0.99734375,
+          "part_au_plus_6_faux": 1.0
+        },
+        "crop_0.9": {
+          "bit_acc": 0.596171875,
+          "part_au_plus_6_faux": 0.0
+        }
+      }
+    },
+    {
+      "facteur": 0.7,
+      "scaling_w": 0.08065686544841985,
+      "psnr_moyen": 25.570932388305664,
+      "ssim_moyen": 0.9726888537406921,
+      "attaques": {
+        "aucune": {
+          "bit_acc": 0.995546875,
+          "part_au_plus_6_faux": 1.0
+        },
+        "jpeg_q50": {
+          "bit_acc": 0.99171875,
+          "part_au_plus_6_faux": 1.0
+        },
+        "jpeg_q30": {
+          "bit_acc": 0.98734375,
+          "part_au_plus_6_faux": 1.0
+        },
+        "bruit_std0.05": {
+          "bit_acc": 0.990234375,
+          "part_au_plus_6_faux": 1.0
+        },
+        "crop_0.9": {
+          "bit_acc": 0.63171875,
+          "part_au_plus_6_faux": 0.0
+        }
+      }
+    },
+    {
+      "facteur": 0.6,
+      "scaling_w": 0.06913445609864559,
+      "psnr_moyen": 26.901016235351562,
+      "ssim_moyen": 0.9799161553382874,
+      "attaques": {
+        "aucune": {
+          "bit_acc": 0.981953125,
+          "part_au_plus_6_faux": 0.975
+        },
+        "jpeg_q50": {
+          "bit_acc": 0.9703125,
+          "part_au_plus_6_faux": 0.95
+        },
+        "jpeg_q30": {
+          "bit_acc": 0.95875,
+          "part_au_plus_6_faux": 0.94
+        },
+        "bruit_std0.05": {
+          "bit_acc": 0.966015625,
+          "part_au_plus_6_faux": 0.945
+        },
+        "crop_0.9": {
+          "bit_acc": 0.57421875,
+          "part_au_plus_6_faux": 0.0
+        }
+      }
+    },
+    {
+      "facteur": 0.5,
+      "scaling_w": 0.057612046748871326,
+      "psnr_moyen": 28.476179122924805,
+      "ssim_moyen": 0.9860551357269287,
+      "attaques": {
+        "aucune": {
+          "bit_acc": 0.940859375,
+          "part_au_plus_6_faux": 0.86
+        },
+        "jpeg_q50": {
+          "bit_acc": 0.91328125,
+          "part_au_plus_6_faux": 0.665
+        },
+        "jpeg_q30": {
+          "bit_acc": 0.890390625,
+          "part_au_plus_6_faux": 0.525
+        },
+        "bruit_std0.05": {
+          "bit_acc": 0.9065625,
+          "part_au_plus_6_faux": 0.65
+        },
+        "crop_0.9": {
+          "bit_acc": 0.58671875,
+          "part_au_plus_6_faux": 0.0
+        }
+      }
+    },
+    {
+      "facteur": 0.4,
+      "scaling_w": 0.046089637399097064,
+      "psnr_moyen": 30.4063663482666,
+      "ssim_moyen": 0.9910858869552612,
+      "attaques": {
+        "aucune": {
+          "bit_acc": 0.84609375,
+          "part_au_plus_6_faux": 0.255
+        },
+        "jpeg_q50": {
+          "bit_acc": 0.802890625,
+          "part_au_plus_6_faux": 0.06
+        },
+        "jpeg_q30": {
+          "bit_acc": 0.77109375,
+          "part_au_plus_6_faux": 0.015
+        },
+        "bruit_std0.05": {
+          "bit_acc": 0.796171875,
+          "part_au_plus_6_faux": 0.05
+        },
+        "crop_0.9": {
+          "bit_acc": 0.542734375,
+          "part_au_plus_6_faux": 0.0
+        }
+      }
+    },
+    {
+      "facteur": 0.3,
+      "scaling_w": 0.034567228049322794,
+      "psnr_moyen": 32.897701263427734,
+      "ssim_moyen": 0.9949963092803955,
+      "attaques": {
+        "aucune": {
+          "bit_acc": 0.703671875,
+          "part_au_plus_6_faux": 0.0
+        },
+        "jpeg_q50": {
+          "bit_acc": 0.659296875,
+          "part_au_plus_6_faux": 0.0
+        },
+        "jpeg_q30": {
+          "bit_acc": 0.626328125,
+          "part_au_plus_6_faux": 0.0
+        },
+        "bruit_std0.05": {
+          "bit_acc": 0.661640625,
+          "part_au_plus_6_faux": 0.0
+        },
+        "crop_0.9": {
+          "bit_acc": 0.524765625,
+          "part_au_plus_6_faux": 0.0
+        }
+      }
+    },
+    {
+      "facteur": 0.25,
+      "scaling_w": 0.028806023374435663,
+      "psnr_moyen": 34.4777717590332,
+      "ssim_moyen": 0.9965296387672424,
+      "attaques": {
+        "aucune": {
+          "bit_acc": 0.63015625,
+          "part_au_plus_6_faux": 0.0
+        },
+        "jpeg_q50": {
+          "bit_acc": 0.597265625,
+          "part_au_plus_6_faux": 0.0
+        },
+        "jpeg_q30": {
+          "bit_acc": 0.57859375,
+          "part_au_plus_6_faux": 0.0
+        },
+        "bruit_std0.05": {
+          "bit_acc": 0.59796875,
+          "part_au_plus_6_faux": 0.0
+        },
+        "crop_0.9": {
+          "bit_acc": 0.5003125,
+          "part_au_plus_6_faux": 0.0
+        }
+      }
+    }
+  ]
+}
